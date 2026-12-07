@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вход - FitTrack</title>
     <link rel="stylesheet" href="style.css">
+    <script src="auth.js" defer></script>
 </head>
 <body>
     <div class="container">
@@ -13,13 +14,13 @@
                 <h2>🔐 Вход в FitTrack</h2>
 
                 <div class="alert alert-info">
-                    📌 Демо-режим: любой email и пароль подойдут
+                    Войдите с email и паролем, созданными при регистрации
                 </div>
 
-                <form action="index.html" method="get">
+                <form novalidate>
                     <div class="form-group">
                         <label>📧 Email или username</label>
-                        <input type="email" placeholder="Введите ваш email" required>
+                        <input type="email" placeholder="Введите ваш email" required required>
                     </div>
                     <div class="form-group">
                         <label>🔒 Пароль</label>

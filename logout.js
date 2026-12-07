@@ -1,0 +1,1 @@
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-logout]');if(!a)return;e.preventDefault();await fetch('/api/logout',{method:'POST',credentials:'same-origin'});location.href='login.html'});
