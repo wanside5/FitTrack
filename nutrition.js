@@ -1,0 +1,8 @@
+(() => {
+ const $=s=>document.querySelector(s), form=$('#mealForm'), body=$('#mealsBody');
+ const types={breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',snack:'Перекус'};
+ const api=async(url,opt={})=>{const r=await fetch(url,{credentials:'same-origin',...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Ошибка сервера');return d};
+ const msg=(t,err=false)=>{const n=$('#notice');n.textContent=t;n.hidden=!t;n.className='alert '+(err?'alert-error':'alert-success')};
+ async function load(){try{const d=await api('/api/meals');body.replaceChildren();if(!d.items.length)body.innerHTML='<tr><td colspan="7">Пока нет записей за сегодня</td></tr>';d.items.forEach(x=>{const tr=document.createElement('tr');[types[x.meal_type],x.name,x.calories+' ккал',x.protein+' г',x.fat+' г',x.carbs+' г'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});const td=document.createElement('td'),b=document.createElement('button');b.textContent='Удалить';b.className='btn btn-outline';b.onclick=async()=>{await api('/api/meals/'+x.id,{method:'DELETE'});load()};td.append(b);tr.append(td);body.append(tr)});$('#totalCalories').textContent=Math.round(d.totals.calories);$('#totalProtein').textContent=d.totals.protein.toFixed(1);$('#totalFat').textContent=d.totals.fat.toFixed(1);$('#totalCarbs').textContent=d.totals.carbs.toFixed(1)}catch(e){msg(e.message+' — войдите в аккаунт',true)}}
+ form.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));try{await api('/api/meals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});form.reset();msg('Приём пищи сохранён');load()}catch(e){msg(e.message,true)}});load();
+})();

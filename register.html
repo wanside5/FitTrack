@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Регистрация - FitTrack</title>
     <link rel="stylesheet" href="style.css">
+    <script src="auth.js" defer></script>
 </head>
 <body>
     <div class="container">
@@ -13,10 +14,10 @@
                 <h2>📝 Регистрация в FitTrack</h2>
 
                 <div class="alert alert-info">
-                    📌 Демо-режим: заполните форму для входа
+                    Пароль должен содержать не менее 10 символов
                 </div>
 
-                <form action="index.html" method="get">
+                <form novalidate>
                     <div class="form-group">
                         <label>👤 Имя</label>
                         <input type="text" placeholder="Ваше имя" required>

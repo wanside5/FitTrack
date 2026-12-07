@@ -9,13 +9,9 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">
-                <h1>💪 FitTrack</h1>
-                <p>Твой персональный фитнес-трекер</p>
-            </div>
-            <div class="date">📅 15 июня 2026</div>
+            <div class="logo"><h1>💪 FitTrack</h1><p>Твой персональный фитнес-трекер</p></div><span class="user-name">Профиль</span>
+            <div class="date" id="todayDate"></div>
         </div>
-
         <div class="nav">
             <a href="index.html" class="nav-link">🏠 Главная</a>
             <a href="workouts.html" class="nav-link">🏋️ Тренировки</a>
@@ -25,90 +21,53 @@
         </div>
 
         <h2 class="section-title">🏋️ История тренировок</h2>
-
+        <p id="pageNotice" class="alert" role="status" hidden></p>
         <div class="table-container">
             <table>
-                <thead>
-                    <tr>
-                        <th>Дата</th>
-                        <th>Тип тренировки</th>
-                        <th>Длительность</th>
-                        <th>Калории</th>
-                        <th>Результат</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>15.06.2026</td>
-                        <td><span class="badge badge-running">Бег</span></td>
-                        <td>45 мин</td>
-                        <td>420</td>
-                        <td>5.2 км</td>
-                    </tr>
-                    <tr>
-                        <td>15.06.2026</td>
-                        <td><span class="badge badge-strength">Силовая</span></td>
-                        <td>60 мин</td>
-                        <td>350</td>
-                        <td>Грудь/Ноги</td>
-                    </tr>
-                    <tr>
-                        <td>14.06.2026</td>
-                        <td><span class="badge badge-cardio">Кардио</span></td>
-                        <td>30 мин</td>
-                        <td>280</td>
-                        <td>Велотренажер</td>
-                    </tr>
-                    <tr>
-                        <td>13.06.2026</td>
-                        <td><span class="badge badge-strength">Силовая</span></td>
-                        <td>55 мин</td>
-                        <td>320</td>
-                        <td>Спина/Бицепс</td>
-                    </tr>
-                    <tr>
-                        <td>12.06.2026</td>
-                        <td><span class="badge badge-yoga">Йога</span></td>
-                        <td>40 мин</td>
-                        <td>150</td>
-                        <td>Растяжка</td>
-                    </tr>
-                </tbody>
+                <thead><tr><th>Дата</th><th>Статус</th><th>Количество подходов</th><th>Упражнения и результаты</th></tr></thead>
+                <tbody id="workoutsBody"><tr><td colspan="4">Загрузка...</td></tr></tbody>
             </table>
         </div>
 
-        <h2 class="section-title">📊 Статистика за неделю</h2>
+        <h2 class="section-title">📊 Статистика</h2>
         <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon">🏋️</div>
-                <div class="stat-value">6</div>
-                <div class="stat-label">Тренировок</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">⏱️</div>
-                <div class="stat-value">4.5</div>
-                <div class="stat-label">Часов</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">🔥</div>
-                <div class="stat-value">2,150</div>
-                <div class="stat-label">Калорий</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">📏</div>
-                <div class="stat-value">18.5</div>
-                <div class="stat-label">Км</div>
-            </div>
+            <div class="stat-card"><div class="stat-icon">🏋️</div><div class="stat-value" id="statWorkouts">—</div><div class="stat-label">Завершённых тренировок</div></div>
+            <div class="stat-card"><div class="stat-icon">🔁</div><div class="stat-value" id="statSets">—</div><div class="stat-label">Подходов</div></div>
+            <div class="stat-card"><div class="stat-icon">🏋️‍♂️</div><div class="stat-value" id="statVolume">—</div><div class="stat-label">Объём (кг × повторы)</div></div>
         </div>
 
-        <div class="quick-actions" style="margin-top: 20px;">
-            <a href="#" class="btn">➕ Добавить тренировку</a>
+        <div class="quick-actions" style="margin-top:20px;">
+            <button type="button" class="btn" id="openWorkoutForm">➕ Добавить тренировку</button>
             <a href="exercises.html" class="btn btn-outline">📋 Смотреть упражнения</a>
+            <a href="login.html" class="btn btn-outline" id="loginLink">Войти</a>
+            <button type="button" class="btn btn-outline" id="logoutButton" hidden>Выйти</button>
         </div>
 
-        <div class="footer">
-            <p>FitTrack — твой путь к здоровому образу жизни | 2026</p>
-        </div>
+        <section class="workout-modal" id="workoutModal" hidden aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+            <div class="workout-modal-card">
+                <button type="button" class="modal-close" id="closeWorkoutForm" aria-label="Закрыть">×</button>
+                <h2 id="modalTitle">Новая тренировка</h2>
+                <form id="workoutForm">
+                    <div class="form-group"><label for="workoutDate">Дата и время</label><input id="workoutDate" name="scheduled_time" type="datetime-local" required></div>
+                    <div class="form-group">
+    <label for="workoutStatus">Статус</label>
+    <select id="workoutStatus" name="status">
+        <option value="запланирована">Запланирована</option>
+        <option value="выполнена">Выполнена</option>
+        <option value="пропущена">Пропущена</option>
+        <option value="отменена">Отменена</option>
+    </select>
+</div>
+                    <div class="form-group"><label for="exerciseSelect">Упражнение</label><select id="exerciseSelect" required><option value="">Загрузка упражнений...</option></select></div>
+                    <div class="form-group"><label for="repsInput">Количество повторений</label><input id="repsInput" type="number" min="0" max="1000" value="10" required></div>
+                    <div class="form-group"><label for="weightInput">Вес, кг</label><input id="weightInput" type="number" min="0" max="1000" step="0.5" value="0"></div><div class="form-group"><label for="setCountInput">Количество подходов</label><input id="setCountInput" type="number" min="1" max="30" value="3" required></div>
+                    <p id="formNotice" role="alert" class="alert" hidden></p>
+                    <button class="btn" type="submit" id="saveWorkoutButton">Сохранить тренировку</button>
+                </form>
+            </div>
+        </section>
+        <div class="footer"><p>FitTrack — твой путь к здоровому образу жизни | 2026</p></div>
     </div>
+    <script src="workouts.js" defer></script><script src="profile.js" defer></script>
 </body>
 </html>
